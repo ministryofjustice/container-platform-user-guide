@@ -1,5 +1,7 @@
 # Container Platform user guide
 
+[![MOJ Repository Compliance Badge](https://github-community.service.justice.gov.uk/repository-standards/api/container-platform-user-guide/badge)](https://github-community.service.justice.gov.uk/repository-standards/technical-standard/repositories/container-platform-user-guide)
+
 🚧 Under construction 🚧
 
 This repository holds the website and documentation for the [Container Platform
