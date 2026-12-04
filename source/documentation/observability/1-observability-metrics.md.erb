@@ -1,0 +1,27 @@
+---
+title: Observability metrics
+last_reviewed_on: 2026-12-04
+review_in: 6 months
+---
+
+Once you have [deployed an application to the Container Platform](/documentation/getting-started/1-deploying-an-application-to-the-container-platform.html), basic observability metrics are made available to you via Amazon Managed Grafana.
+
+1. Sign in to the [AWS access portal](https://moj.awsapps.com/start) and open the
+   **Applications** tab.
+2. Search for the "grafana" to view available Grafana instances
+3. Launch Grafana for the tier you are deploying to (for example `nonlive`)
+   ![The AWS access portal Applications tab, filtered to "grafana", showing the Amazon Managed Grafana applications for live and nonlive tiers](../../images/grafana-aws-access-portal.png)
+4. Once Grafana is launched, you can access dashboards that provide observability metrics for your deployed applications.
+
+## Troubleshooting
+
+### A user cannot see their data in Grafana
+
+This is most likely caused by the user's teams not being correctly structured underneath their business unit GitHub Team.
+
+If you visit your GitHub Team from [here](https://github.com/orgs/ministryofjustice/teams), it should display the hierarchy of teams as a breadcrumb trail, including the business unit team.
+
+![The GitHub Teams page showing the hierarchy of teams as a breadcrumb trail](../../images/github-business-unit-teams.png)
+
+Teams are managed by the business units themselves, not the Cloud Platform team. To resolve this issue, contact the administrator of your business unit's GitHub Team and request that your teams are included in the business unit hierarchy.
+
