@@ -8,7 +8,7 @@ review_in: 6 months
 
 Observability metrics provide insights into the performance and health of your
 applications deployed on the Container Platform. These metrics are collected
-and visualized using Amazon Managed Grafana, allowing teams to monitor their
+and visualised using Amazon Managed Grafana, allowing teams to monitor their
 applications effectively.
 
 ## Getting started with observability metrics
@@ -19,33 +19,51 @@ Grafana.
 
 1. Sign in to the [AWS access portal](https://moj.awsapps.com/start) and open
     the **Applications** tab.
-2. Search for the "grafana" to view available Grafana instances
-3. Launch Grafana for the tier you are deploying to (for example `nonlive`)
+2. Search for "grafana" to view available Grafana instances.
+3. Launch Grafana for the tier you are deploying to (for example, `nonlive`).
     ![The AWS access portal Applications tab, filtered to "grafana", showing the Amazon Managed Grafana applications for live and nonlive tiers](../../images/grafana-aws-access-portal.png)
 4. Once Grafana is launched, you can access dashboards that provide 
     observability metrics for your deployed applications.
+
 
 ## Permissions within Grafana
 
 Grafana permissions are managed at the level of the business unit. Each
 business unit has its own set of permissions, and teams within the business
-unit inherit these permissions. This ensures that only members of the
-appropriate business unit can access the observability metrics for their
-applications.
+unit inherit these permissions.
 
-Within the live account, you will only be able to view dashboards.
+Each business unit has a dedicated Grafana folder for its dashboards. Business
+unit folders and their dashboards are:
+- visible to all users within the business unit.
+- not visible to users outside the business unit.
 
-Within the nonlive account, you will be able to edit any dashboards and
-settings for the observability metrics within the business unit. This is
-where dashboard editing should take place, to inform the live account
-dashboards.
+Within the live account, you will only be able to view dashboards. Each user
+will be able to view all dashboards within their business unit folder.
+
+Within the nonlive account, you will be able to edit dashboards and settings.
+Each user will be able to manage all dashboards within their business unit
+folder. Edits should be made here first before being propagated to the live
+account.
+
+
+## Architecture
+
+![Container Platform metrics observability architecture](https://raw.githubusercontent.com/ministryofjustice/cloud-platform/main/architecture/container-platform/diagrams/observability-metrics.drawio.png)
+
+Key points:
+- Metrics are collected from applications deployed on the Container Platform
+- Each business unit cluster stores metrics for its own applications, using
+  Amazon Managed Prometheus.
+- Amazon Managed Grafana is used to query and visualise metrics
+- Separate *Live* and *Nonlive* Grafana workspaces are used to query metrics
+  from *Live* and *Nonlive* business unit clusters.
 
 ## Troubleshooting
 
 ### A team cannot see their data in Grafana
 
-This is most likely caused by the team not being correctly 
-underneath their business unit GitHub Team.
+This is most likely because the team is not correctly nested under its business
+unit's GitHub Team.
 
 If you visit your GitHub Team from [here](https://github.com/orgs/ministryofjustice/teams),
 it should display the hierarchy of teams as a breadcrumb trail, including the
