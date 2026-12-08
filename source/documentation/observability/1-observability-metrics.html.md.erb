@@ -17,10 +17,10 @@ Once you have [deployed an application to the Container Platform](/documentation
 basic observability metrics are made available to you via Amazon Managed
 Grafana.
 
-1. Sign in to the [AWS access portal](https://moj.awsapps.com/start) and open
-    the **Applications** tab.
+1. Sign in to the [AWS access portal](https://moj.awsapps.com/start/#/?tab=applications)
+    and view the **Applications** tab.
 2. Search for "grafana" to view available Grafana instances.
-3. Launch Grafana for the tier you are deploying to (for example, `nonlive`).
+3. Launch Grafana for the tier you wish to monitor (for example, `nonlive`).
     ![The AWS access portal Applications tab, filtered to "grafana", showing the Amazon Managed Grafana applications for live and nonlive tiers](../../images/grafana-aws-access-portal.png)
 4. Once Grafana is launched, you can access dashboards that provide 
     observability metrics for your deployed applications.
@@ -34,6 +34,7 @@ unit inherit these permissions.
 
 Each business unit has a dedicated Grafana folder for its dashboards. Business
 unit folders and their dashboards are:
+
 - visible to all users within the business unit.
 - not visible to users outside the business unit.
 
@@ -52,12 +53,13 @@ Users will only be able to see metrics for their own business cluster.
 ![Container Platform metrics observability architecture](https://raw.githubusercontent.com/ministryofjustice/cloud-platform/main/architecture/container-platform/diagrams/observability-metrics.drawio.png)
 
 Key points:
+
 - Metrics are collected from applications deployed on the Container Platform
 - Each business unit cluster stores metrics for its own applications, using
   Amazon Managed Prometheus.
 - Amazon Managed Grafana is used to query and visualise metrics
-- Separate *Live* and *Nonlive* Grafana workspaces are used to query metrics
-  from *Live* and *Nonlive* business unit clusters.
+- Separate `live` and `nonlive` Grafana workspaces are used to query metrics
+  from `live` and `nonlive` business unit clusters.
 
 ## Troubleshooting
 
